@@ -1,10 +1,9 @@
 import { NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import { notFound } from "next/navigation";
 import { locales } from "@/i18n/config";
 import { GeistSans } from "geist/font/sans";
-import { validateRequest } from "@/lib/auth/validate-request";
 import { Providers } from "@/components/providers";
 import { extractRouterConfig } from "uploadthing/server";
 
@@ -166,8 +165,8 @@ export default async function RootLayout(props: {
     notFound();
   }
 
-  // Get authenticated user
-  const { user } = await validateRequest();
+  // Lets next-intl render statically instead of reading request headers
+  setRequestLocale(locale);
 
   // Choose the appropriate font based on locale
   const fontClass = notoSansDevanagari.className;
@@ -220,7 +219,7 @@ export default async function RootLayout(props: {
       </head>
       <body className={fontClass}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Providers user={user}>{children}</Providers>
+          <Providers>{children}</Providers>
         </NextIntlClientProvider>
       </body>
     </html>

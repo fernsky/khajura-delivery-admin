@@ -5,14 +5,11 @@ import {
   Shield,
   Clock,
 } from "lucide-react";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import Image from "next/image";
 import { localizeNumber } from "@/lib/utils/localize-number";
 import type { Metadata } from "next";
 import Link from "next/link";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "खजुरा गाउँपालिका स्वास्थ्य अवस्था | डिजिटल प्रोफाइल",

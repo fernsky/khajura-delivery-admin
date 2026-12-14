@@ -1,21 +1,12 @@
 import { Metadata } from "next";
 import { DocsLayout } from "@/components/layout/DocsLayout";
 import { TableOfContents } from "@/components/TableOfContents";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import Image from "next/image";
 import AgeWiseCharts from "./_components/age-wise-charts";
 import AgeAnalysisSection from "./_components/age-analysis-section";
 import AgeSEO from "./_components/age-seo";
 import { localizeNumber } from "@/lib/utils/localize-number";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  // Generate the page for 'en' and 'ne' locales
-  return [{ locale: "en" }, { locale: "ne" }];
-}
 
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)

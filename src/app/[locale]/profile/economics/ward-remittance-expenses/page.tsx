@@ -5,19 +5,11 @@ import Image from "next/image";
 import RemittanceExpensesCharts from "./_components/remittance-expenses-charts";
 import RemittanceExpensesAnalysisSection from "./_components/remittance-expenses-analysis-section";
 import RemittanceExpensesSEO from "./_components/remittance-expenses-seo";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import {
   remittanceExpenseLabels,
   RemittanceExpenseType,
 } from "@/server/api/routers/profile/economics/ward-wise-remittance-expenses.schema";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)

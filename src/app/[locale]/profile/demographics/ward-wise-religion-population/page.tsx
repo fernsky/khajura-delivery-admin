@@ -9,12 +9,6 @@ import { ReligionType } from "@/lib/api";
 import { wardWiseReligionPopulationService } from "@/lib/api";
 import { localizeNumber } from "@/lib/utils/localize-number";
 
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  // Generate the page for 'en' and 'ne' locales
-  return [{ locale: "en" }, { locale: "ne" }];
-}
-
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)
 

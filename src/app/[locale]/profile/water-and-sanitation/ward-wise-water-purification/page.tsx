@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { DocsLayout } from "@/components/layout/DocsLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import Image from "next/image";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import { localizeNumber } from "@/lib/utils/localize-number";
 import WaterPurificationCharts from "./_components/water-purification-charts";
 import WaterPurificationAnalysisSection from "./_components/water-purification-analysis-section";
@@ -17,14 +17,6 @@ const WATER_PURIFICATION_COLORS = {
   NO_ANY_FILTERING: "#95A5A6", // Gray for no treatment
   OTHER: "#F39C12", // Orange for other methods
 };
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period
 export const revalidate = 86400; // Revalidate once per day

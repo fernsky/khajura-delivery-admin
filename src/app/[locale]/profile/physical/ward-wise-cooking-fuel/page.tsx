@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { DocsLayout } from "@/components/layout/DocsLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import Image from "next/image";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import { localizeNumber } from "@/lib/utils/localize-number";
 import WardWiseCookingFuelCharts from "./_components/ward-wise-cooking-fuel-charts";
 import WardWiseCookingFuelAnalysisSection from "./_components/ward-wise-cooking-fuel-analysis-section";
@@ -47,14 +47,6 @@ const COOKING_FUEL_CATEGORIES = {
     color: "#757575", // Gray
   },
 };
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period
 export const revalidate = 86400; // Revalidate once per day

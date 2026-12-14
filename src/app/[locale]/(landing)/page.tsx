@@ -1,18 +1,9 @@
 import { Metadata } from "next";
 import React from "react";
 import { LanguageParams } from "./_store/types";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import HomePageSEO from "./_components/home-page-seo";
 import Home from "./_components/home";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  // Generate the page for 'en' and 'ne' locales
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)

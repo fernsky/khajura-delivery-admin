@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { DocsLayout } from "@/components/layout/DocsLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import Image from "next/image";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import { localizeNumber } from "@/lib/utils/localize-number";
 import ImmunizationIndicatorsCharts from "./_components/immunization-indicators-charts";
 import ImmunizationIndicatorsAnalysisSection from "./_components/immunization-indicators-analysis-section";
@@ -15,14 +15,6 @@ import {
   immunizationFiscalYearOptions,
   immunizationIndicatorOptions 
 } from "@/server/api/routers/profile/health/immunization-indicators.schema";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period
 export const revalidate = 86400; // Revalidate once per day

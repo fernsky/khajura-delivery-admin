@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { DocsLayout } from "@/components/layout/DocsLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import Image from "next/image";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import { localizeNumber } from "@/lib/utils/localize-number";
 import ToiletTypeCharts from "./_components/toilet-type-charts";
 import ToiletTypeAnalysisSection from "./_components/toilet-type-analysis-section";
@@ -17,14 +17,6 @@ const TOILET_TYPE_COLORS = {
   NO_TOILET: "#E74C3C", // Red for no toilets (concerning)
   OTHER: "#9B59B6", // Purple for other types
 };
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period
 export const revalidate = 86400; // Revalidate once per day

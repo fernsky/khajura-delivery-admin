@@ -2,21 +2,12 @@ import { Metadata } from "next";
 import { DocsLayout } from "@/components/layout/DocsLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import Image from "next/image";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import { localizeNumber } from "@/lib/utils/localize-number";
 import SpiceCharts from "./_components/spice-charts";
 import SpiceAnalysisSection from "./_components/spice-analysis-section";
 import SpiceSEO from "./_components/spice-seo";
 import { spiceTypeOptions } from "@/server/api/routers/profile/economics/municipality-wide-spices.schema";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  // Generate the page for 'en' and 'ne' locales
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { DocsLayout } from "@/components/layout/DocsLayout";
 import { TableOfContents } from "@/components/TableOfContents";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import {
   Card,
   CardContent,
@@ -14,9 +14,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight } from "lucide-react";
 import RoadsListDisplay from "./_components/roads-list-display";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "पालिकाको सडक नेटवर्क | पालिका प्रोफाइल",

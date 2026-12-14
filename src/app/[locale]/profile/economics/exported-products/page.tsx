@@ -5,15 +5,7 @@ import Image from "next/image";
 import ExportedProductsCharts from "./_components/exported-products-charts";
 import ExportedProductsAnalysisSection from "./_components/exported-products-analysis-section";
 import ExportedProductsSEO from "./_components/exported-products-seo";
-import { api } from "@/trpc/server";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
+import { api } from "@/trpc/static";
 
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)

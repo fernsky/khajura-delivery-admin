@@ -5,18 +5,9 @@ import Image from "next/image";
 import OccupationCharts from "./_components/occupation-charts";
 import OccupationAnalysisSection from "./_components/occupation-analysis-section";
 import OccupationSEO from "./_components/occupation-seo";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import { OccupationType } from "@/server/api/routers/profile/demographics/ward-wise-major-occupation.schema";
 import { localizeNumber } from "@/lib/utils/localize-number";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  // Generate the page for 'en' and 'ne' locales
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)

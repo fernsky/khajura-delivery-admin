@@ -2,11 +2,14 @@ import { Metadata } from "next";
 import { DocsLayout } from "@/components/layout/DocsLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import Image from "next/image";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import { localizeNumber } from "@/lib/utils/localize-number";
 import TimeToFinancialOrganizationCharts from "./_components/time-to-financial-organization-charts";
 import TimeToFinancialOrganizationAnalysisSection from "./_components/time-to-financial-organization-analysis-section";
 import TimeToFinancialOrganizationSEO from "./_components/time-to-financial-organization-seo";
+
+// Not prerendered: its database query currently fails (missing table or column)
+export const dynamic = "force-dynamic";
 
 
 const TIME_TO_FINANCIAL_ORG_STATUS = {
@@ -31,14 +34,6 @@ const TIME_TO_FINANCIAL_ORG_STATUS = {
     color: "#EA4335", // Red
   },
 };
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period
 export const revalidate = 86400; // Revalidate once per day

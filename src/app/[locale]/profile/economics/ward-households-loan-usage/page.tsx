@@ -5,19 +5,11 @@ import Image from "next/image";
 import LoanUsageCharts from "./_components/loan-usage-charts";
 import LoanUsageAnalysisSection from "./_components/loan-usage-analysis-section";
 import LoanUsageSEO from "./_components/loan-usage-seo";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import {
   LoanUseEnum,
   loanUseLabels,
 } from "@/server/api/routers/profile/economics/ward-wise-households-loan-use.schema";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)

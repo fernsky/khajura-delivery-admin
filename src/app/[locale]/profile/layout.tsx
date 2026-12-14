@@ -1,17 +1,15 @@
-import { validateRequest } from "@/lib/auth/validate-request";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ClientSideNavigation } from "@/components/layout/ClientSideNavigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import SidebarNav from "@/components/layout/SidebarNav";
+
+export const revalidate = 86400; // Rebuild once per day
 
 export default async function ProfileLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // Get authenticated user
-  const { user } = await validateRequest();
-
   return (
     <div className="flex min-h-screen flex-col bg-[#FCFCFD] pb-[100px]">
       <SiteHeader />

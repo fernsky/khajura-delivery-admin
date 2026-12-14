@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { DocsLayout } from "@/components/layout/DocsLayout";
 import { TableOfContents } from "@/components/TableOfContents";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import { ClientRoadDetailDisplay } from "./_components/client-road-detail-display";
 import {
   Card,
@@ -24,9 +24,6 @@ import {
   Bike,
   DropletIcon,
 } from "lucide-react";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
 
 // Generate metadata dynamically based on the road data
 export async function generateMetadata({

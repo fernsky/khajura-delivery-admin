@@ -5,16 +5,8 @@ import Image from "next/image";
 import HouseholdChoresCharts from "./_components/household-chores-charts";
 import HouseholdChoresAnalysisSection from "./_components/household-chores-analysis-section";
 import HouseholdChoresSEO from "./_components/household-chores-seo";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import { timeSpentLabels } from "@/server/api/routers/profile/economics/ward-time-wise-household-chores.schema";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)

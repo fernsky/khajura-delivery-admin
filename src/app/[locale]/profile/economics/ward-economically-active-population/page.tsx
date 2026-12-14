@@ -5,19 +5,11 @@ import Image from "next/image";
 import EconomicallyActiveCharts from "./_components/economically-active-charts";
 import EconomicallyActiveAnalysisSection from "./_components/economically-active-analysis-section";
 import EconomicallyActiveSEO from "./_components/economically-active-seo";
-import { api } from "@/trpc/server";
+import { api } from "@/trpc/static";
 import {
   EconomicallyActiveAgeGroup,
   Gender,
 } from "@/server/api/routers/profile/economics/ward-age-gender-wise-economically-active-population.schema";
-
-// Force dynamic rendering since we're using tRPC which relies on headers
-export const dynamic = "force-dynamic";
-
-// Define the locales for which this page should be statically generated
-export async function generateStaticParams() {
-  return [{ locale: "en" }];
-}
 
 // Optional: Add revalidation period if you want to update the static pages periodically
 export const revalidate = 86400; // Revalidate once per day (in seconds)

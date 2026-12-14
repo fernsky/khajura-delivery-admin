@@ -22,9 +22,6 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 
-// Force dynamic rendering since child routes use headers
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "पालिका प्रोफाइल प्रोफाइल | स्थानीय तथ्याङ्क",
   description:
